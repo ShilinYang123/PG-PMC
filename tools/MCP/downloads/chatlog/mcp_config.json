@@ -1,0 +1,24 @@
+{
+  "name": "chatlog",
+  "description": "微信群文件下载整理工具 - 支持微信聊天记录解密、导出和整理",
+  "version": "0.0.22",
+  "type": "executable",
+  "executable_path": "./chatlog.exe",
+  "category": "collaboration",
+  "capabilities": [
+    "微信聊天记录解密",
+    "聊天记录导出",
+    "群文件整理",
+    "内存转储分析",
+    "HTTP服务器模式"
+  ],
+  "commands": {
+    "decrypt": "解密微信聊天记录",
+    "dumpmemory": "转储内存数据",
+    "key": "密钥管理",
+    "server": "启动HTTP服务器",
+    "version": "显示版本信息"
+  },
+  "installation_date": "2025-08-24",
+  "status": "active"
+}

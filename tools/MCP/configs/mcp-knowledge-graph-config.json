@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "mcp-knowledge-graph": {
+      "command": "node",
+      "args": [
+        "S:\\PG-PMC\\tools\\MCP\\servers\\mcp-knowledge-graph\\dist\\index.js"
+      ],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}

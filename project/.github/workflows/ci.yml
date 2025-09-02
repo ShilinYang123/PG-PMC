@@ -1,0 +1,433 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # 每天凌晨2点运行
+    - cron: '0 2 * * *'
+
+env:
+  PYTHON_VERSION: '3.11'
+  NODE_VERSION: '18'
+  POSTGRES_DB: pmc_test
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres
+
+jobs:
+  # 代码质量检查
+  lint:
+    name: 代码质量检查
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+    
+    - name: 设置Python环境
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: 设置Node.js环境
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+        cache-dependency-path: frontend/package-lock.json
+    
+    - name: 安装Python依赖
+      run: |
+        python -m pip install --upgrade pip
+        pip install flake8 black isort mypy
+        pip install -r requirements.txt
+    
+    - name: 安装前端依赖
+      run: |
+        cd frontend
+        npm ci
+    
+    - name: Python代码格式检查
+      run: |
+        black --check backend/ tests/
+        isort --check-only backend/ tests/
+    
+    - name: Python代码质量检查
+      run: |
+        flake8 backend/ tests/ --max-line-length=88 --extend-ignore=E203,W503
+    
+    - name: Python类型检查
+      run: |
+        mypy backend/ --ignore-missing-imports
+    
+    - name: 前端代码检查
+      run: |
+        cd frontend
+        npm run lint
+    
+    - name: 前端类型检查
+      run: |
+        cd frontend
+        npm run type-check
+
+  # 后端测试
+  backend-tests:
+    name: 后端测试
+    runs-on: ubuntu-latest
+    needs: lint
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: ${{ env.POSTGRES_DB }}
+          POSTGRES_USER: ${{ env.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ env.POSTGRES_PASSWORD }}
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    
+    strategy:
+      matrix:
+        test-type: [unit, integration, api]
+    
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+    
+    - name: 设置Python环境
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: 缓存Python依赖
+      uses: actions/cache@v3
+      with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-
+    
+    - name: 安装依赖
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: 设置测试环境变量
+      run: |
+        echo "DATABASE_URL=postgresql://${{ env.POSTGRES_USER }}:${{ env.POSTGRES_PASSWORD }}@localhost:5432/${{ env.POSTGRES_DB }}" >> $GITHUB_ENV
+        echo "TESTING=true" >> $GITHUB_ENV
+        echo "SECRET_KEY=test-secret-key-for-ci" >> $GITHUB_ENV
+    
+    - name: 运行数据库迁移
+      run: |
+        python -m alembic upgrade head
+    
+    - name: 运行${{ matrix.test-type }}测试
+      run: |
+        pytest -m ${{ matrix.test-type }} \
+          --cov=backend \
+          --cov-report=xml:coverage-${{ matrix.test-type }}.xml \
+          --cov-report=html:htmlcov-${{ matrix.test-type }} \
+          --junit-xml=test-results-${{ matrix.test-type }}.xml \
+          -v
+    
+    - name: 上传测试结果
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: backend-test-results-${{ matrix.test-type }}
+        path: |
+          test-results-${{ matrix.test-type }}.xml
+          coverage-${{ matrix.test-type }}.xml
+          htmlcov-${{ matrix.test-type }}/
+    
+    - name: 上传覆盖率到Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: coverage-${{ matrix.test-type }}.xml
+        flags: backend,${{ matrix.test-type }}
+        name: backend-${{ matrix.test-type }}
+
+  # 前端测试
+  frontend-tests:
+    name: 前端测试
+    runs-on: ubuntu-latest
+    needs: lint
+    
+    strategy:
+      matrix:
+        test-type: [unit, integration, e2e]
+    
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+    
+    - name: 设置Node.js环境
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+        cache-dependency-path: frontend/package-lock.json
+    
+    - name: 安装依赖
+      run: |
+        cd frontend
+        npm ci
+    
+    - name: 运行${{ matrix.test-type }}测试
+      run: |
+        cd frontend
+        if [ "${{ matrix.test-type }}" = "unit" ]; then
+          npm test -- --coverage --testPathIgnorePatterns=e2e --watchAll=false
+        elif [ "${{ matrix.test-type }}" = "integration" ]; then
+          npm test -- --testPathPattern=integration --watchAll=false
+        elif [ "${{ matrix.test-type }}" = "e2e" ]; then
+          npm test -- --testPathPattern=e2e --watchAll=false
+        fi
+      env:
+        CI: true
+        JEST_JUNIT_OUTPUT_DIR: ../test-results
+        JEST_JUNIT_OUTPUT_NAME: frontend-${{ matrix.test-type }}-results.xml
+    
+    - name: 上传测试结果
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: frontend-test-results-${{ matrix.test-type }}
+        path: |
+          test-results/frontend-${{ matrix.test-type }}-results.xml
+          frontend/coverage/
+    
+    - name: 上传覆盖率到Codecov
+      uses: codecov/codecov-action@v3
+      if: matrix.test-type == 'unit'
+      with:
+        file: frontend/coverage/lcov.info
+        flags: frontend,${{ matrix.test-type }}
+        name: frontend-${{ matrix.test-type }}
+
+  # 集成测试
+  integration-tests:
+    name: 端到端集成测试
+    runs-on: ubuntu-latest
+    needs: [backend-tests, frontend-tests]
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: ${{ env.POSTGRES_DB }}
+          POSTGRES_USER: ${{ env.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ env.POSTGRES_PASSWORD }}
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+    
+    - name: 设置Python环境
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: 设置Node.js环境
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+        cache-dependency-path: frontend/package-lock.json
+    
+    - name: 安装后端依赖
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: 安装前端依赖
+      run: |
+        cd frontend
+        npm ci
+    
+    - name: 构建前端
+      run: |
+        cd frontend
+        npm run build
+    
+    - name: 设置环境变量
+      run: |
+        echo "DATABASE_URL=postgresql://${{ env.POSTGRES_USER }}:${{ env.POSTGRES_PASSWORD }}@localhost:5432/${{ env.POSTGRES_DB }}" >> $GITHUB_ENV
+        echo "TESTING=true" >> $GITHUB_ENV
+        echo "SECRET_KEY=test-secret-key-for-ci" >> $GITHUB_ENV
+    
+    - name: 运行数据库迁移
+      run: |
+        python -m alembic upgrade head
+    
+    - name: 启动后端服务
+      run: |
+        cd backend
+        python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 &
+        sleep 10
+    
+    - name: 运行集成测试
+      run: |
+        pytest tests/integration/ -v --junit-xml=integration-test-results.xml
+    
+    - name: 上传集成测试结果
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: integration-test-results
+        path: integration-test-results.xml
+
+  # 安全扫描
+  security-scan:
+    name: 安全扫描
+    runs-on: ubuntu-latest
+    needs: lint
+    
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+    
+    - name: 设置Python环境
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: 安装安全扫描工具
+      run: |
+        python -m pip install --upgrade pip
+        pip install safety bandit semgrep
+        pip install -r requirements.txt
+    
+    - name: Python依赖安全扫描
+      run: |
+        safety check --json --output safety-report.json || true
+    
+    - name: Python代码安全扫描
+      run: |
+        bandit -r backend/ -f json -o bandit-report.json || true
+    
+    - name: 代码质量扫描
+      run: |
+        semgrep --config=auto backend/ --json --output=semgrep-report.json || true
+    
+    - name: 上传安全扫描结果
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: security-scan-results
+        path: |
+          safety-report.json
+          bandit-report.json
+          semgrep-report.json
+
+  # 构建和部署
+  build-and-deploy:
+    name: 构建和部署
+    runs-on: ubuntu-latest
+    needs: [backend-tests, frontend-tests, integration-tests, security-scan]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+    
+    - name: 设置Docker Buildx
+      uses: docker/setup-buildx-action@v3
+    
+    - name: 登录Docker Hub
+      uses: docker/login-action@v3
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+    
+    - name: 构建并推送后端镜像
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        file: ./backend/Dockerfile
+        push: true
+        tags: |
+          ${{ secrets.DOCKER_USERNAME }}/pmc-backend:latest
+          ${{ secrets.DOCKER_USERNAME }}/pmc-backend:${{ github.sha }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+    
+    - name: 构建并推送前端镜像
+      uses: docker/build-push-action@v5
+      with:
+        context: ./frontend
+        file: ./frontend/Dockerfile
+        push: true
+        tags: |
+          ${{ secrets.DOCKER_USERNAME }}/pmc-frontend:latest
+          ${{ secrets.DOCKER_USERNAME }}/pmc-frontend:${{ github.sha }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+
+  # 测试报告汇总
+  test-summary:
+    name: 测试报告汇总
+    runs-on: ubuntu-latest
+    needs: [backend-tests, frontend-tests, integration-tests]
+    if: always()
+    
+    steps:
+    - name: 下载所有测试结果
+      uses: actions/download-artifact@v3
+    
+    - name: 生成测试报告
+      run: |
+        echo "# PG-PMC 项目测试报告" > test-summary.md
+        echo "" >> test-summary.md
+        echo "## 测试执行时间" >> test-summary.md
+        echo "- 开始时间: $(date -u)" >> test-summary.md
+        echo "- 提交: ${{ github.sha }}" >> test-summary.md
+        echo "- 分支: ${{ github.ref_name }}" >> test-summary.md
+        echo "" >> test-summary.md
+        
+        echo "## 测试结果概览" >> test-summary.md
+        echo "" >> test-summary.md
+        
+        # 统计测试文件
+        find . -name "*test-results*.xml" -type f | while read file; do
+          echo "- 发现测试结果文件: $file" >> test-summary.md
+        done
+        
+        echo "" >> test-summary.md
+        echo "详细的测试结果请查看各个工作流的输出和上传的构件。" >> test-summary.md
+    
+    - name: 上传测试报告
+      uses: actions/upload-artifact@v3
+      with:
+        name: test-summary-report
+        path: test-summary.md
+    
+    - name: 评论PR（如果是PR）
+      uses: actions/github-script@v6
+      if: github.event_name == 'pull_request'
+      with:
+        script: |
+          const fs = require('fs');
+          const summary = fs.readFileSync('test-summary.md', 'utf8');
+          
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: summary
+          });

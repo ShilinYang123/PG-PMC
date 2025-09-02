@@ -1,0 +1,187 @@
+{
+  "summary": {
+    "total_tests": 9,
+    "passed_tests": 9,
+    "failed_tests": 0,
+    "success_rate": 100.0
+  },
+  "test_results": [
+    {
+      "test_name": "Memory统计信息",
+      "success": true,
+      "message": "获取统计信息成功，文件存在: True",
+      "timestamp": "2025-09-02T21:11:13.092564",
+      "data": {
+        "file_exists": true,
+        "file_size": 2811,
+        "total_entries": 5,
+        "entities": 3,
+        "relations": 0,
+        "observations": 2,
+        "last_modified": "2025-09-02T21:10:24.409270"
+      }
+    },
+    {
+      "test_name": "存储项目实体",
+      "success": true,
+      "message": "项目实体存储成功",
+      "timestamp": "2025-09-02T21:11:13.094064",
+      "data": {
+        "project_name": "PMC测试项目"
+      }
+    },
+    {
+      "test_name": "存储任务实体",
+      "success": true,
+      "message": "任务实体存储成功",
+      "timestamp": "2025-09-02T21:11:13.095489",
+      "data": {
+        "task_id": "test-task-001"
+      }
+    },
+    {
+      "test_name": "搜索实体",
+      "success": true,
+      "message": "搜索完成，找到 4 个项目，1 个任务",
+      "timestamp": "2025-09-02T21:11:13.097194",
+      "data": {
+        "projects_count": 4,
+        "tasks_count": 1,
+        "projects": [
+          {
+            "type": "entity",
+            "timestamp": "2025-09-02T21:09:17.161105",
+            "source": "PMC-backend",
+            "_aim": true,
+            "id": "project_pmc全流程管理系统",
+            "name": "PMC全流程管理系统",
+            "entityType": "project",
+            "observations": [
+              "生产管理与控制系统，集成了任务管理、催办调度、数据分析等功能"
+            ],
+            "metadata": {
+              "version": "1.0.0",
+              "startup_time": "2025-09-02 21:09:17.161077",
+              "features": [
+                "任务管理",
+                "催办调度",
+                "数据分析",
+                "API服务"
+              ],
+              "technology_stack": [
+                "FastAPI",
+                "SQLAlchemy",
+                "Redis",
+                "PostgreSQL"
+              ]
+            }
+          },
+          {
+            "type": "entity",
+            "timestamp": "2025-09-02T21:10:24.381382",
+            "source": "PMC-backend",
+            "_aim": true,
+            "id": "project_pmc全流程管理系统",
+            "name": "PMC全流程管理系统",
+            "entityType": "project",
+            "observations": [
+              "生产管理与控制系统，集成了任务管理、催办调度、数据分析等功能"
+            ],
+            "metadata": {
+              "version": "1.0.0",
+              "startup_time": "2025-09-02 21:10:24.381355",
+              "features": [
+                "任务管理",
+                "催办调度",
+                "数据分析",
+                "API服务"
+              ],
+              "technology_stack": [
+                "FastAPI",
+                "SQLAlchemy",
+                "Redis",
+                "PostgreSQL"
+              ]
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "type": "entity",
+            "timestamp": "2025-09-02T21:11:13.094567",
+            "source": "PMC-backend",
+            "_aim": true,
+            "id": "test-task-001",
+            "name": "Memory集成测试任务",
+            "entityType": "task",
+            "observations": [
+              "测试PMC项目与mcp-knowledge-graph的集成功能"
+            ],
+            "metadata": {
+              "priority": "high",
+              "assigned_to": "雨俊",
+              "test_mode": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "test_name": "存储观察记录",
+      "success": true,
+      "message": "观察记录存储成功",
+      "timestamp": "2025-09-02T21:11:13.104068",
+      "data": {
+        "entity_id": "test-task-001"
+      }
+    },
+    {
+      "test_name": "备份功能",
+      "success": true,
+      "message": "备份创建成功: S:\\PG-PMC\\data\\database\\memory-backup\\memory_manual_backup_20250902_211113.jsonl",
+      "timestamp": "2025-09-02T21:11:13.107195",
+      "data": {
+        "backup_file": "S:\\PG-PMC\\data\\database\\memory-backup\\memory_manual_backup_20250902_211113.jsonl"
+      }
+    },
+    {
+      "test_name": "API健康检查",
+      "success": true,
+      "message": "Memory系统健康检查完成",
+      "timestamp": "2025-09-02T21:11:15.311516",
+      "data": {
+        "status": "healthy",
+        "memory_file_exists": true,
+        "total_entries": 9,
+        "file_size_mb": 0.0,
+        "last_check": "2025-09-02T21:11:15.178804"
+      }
+    },
+    {
+      "test_name": "API Memory统计",
+      "success": true,
+      "message": "获取统计信息成功，总条目: 9",
+      "timestamp": "2025-09-02T21:11:17.354783",
+      "data": {
+        "file_exists": true,
+        "file_size": 3930,
+        "total_entries": 9,
+        "entities": 5,
+        "relations": 1,
+        "observations": 3,
+        "last_modified": "2025-09-02T21:11:13.103389"
+      }
+    },
+    {
+      "test_name": "API创建项目",
+      "success": true,
+      "message": "项目 'API测试项目' 创建成功",
+      "timestamp": "2025-09-02T21:11:19.413861",
+      "data": {
+        "project_name": "API测试项目",
+        "entity_id": "project_api测试项目"
+      }
+    }
+  ],
+  "generated_at": "2025-09-02T21:11:19.416049"
+}

@@ -1,0 +1,41 @@
+{
+  "project_id": "",
+  "name": "",
+  "description": "",
+  "type": "制造项目",
+  "status": "计划中",
+  "created_date": "",
+  "updated_date": "",
+  "owner": "",
+  "team_members": [],
+  "tags": [],
+  "priority": "中等",
+  "deadline": "",
+  "budget": {
+    "total": 0,
+    "used": 0,
+    "currency": "CNY"
+  },
+  "milestones": [],
+  "resources": {
+    "equipment": [],
+    "materials": [],
+    "personnel": []
+  },
+  "quality_requirements": {
+    "standards": [],
+    "tolerances": {},
+    "inspection_points": []
+  },
+  "production_schedule": {
+    "start_date": "",
+    "end_date": "",
+    "phases": []
+  },
+  "risk_assessment": {
+    "identified_risks": [],
+    "mitigation_strategies": []
+  },
+  "version": "1.0",
+  "template_version": "1.0"
+}

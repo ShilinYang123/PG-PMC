@@ -1,0 +1,160 @@
+{
+  "monitoring_system": {
+    "project_id": "BD300",
+    "system_name": "BD300项目PMC跟踪监控系统",
+    "version": "1.0",
+    "created_date": "2025-07-22",
+    "status": "激活"
+  },
+  "data_sources": {
+    "bom_table": {
+      "file": "生产数据/BD300-BOM表.xlsx",
+      "monitoring_fields": ["物料编码", "物料名称", "数量", "单位", "供应商"],
+      "update_frequency": "每日",
+      "critical_indicators": ["物料缺料状态", "替代料可用性"]
+    },
+    "mrp_table": {
+      "file": "生产数据/BD300-MRP表.xlsx",
+      "monitoring_fields": ["需求日期", "计划数量", "库存状态", "采购状态"],
+      "update_frequency": "每日",
+      "critical_indicators": ["需求缺口", "采购延期风险"]
+    },
+    "purchase_tracking": {
+      "file": "管理表/BD300-外购件到货跟踪表.xlsx",
+      "monitoring_fields": ["订单号", "供应商", "预计到货日期", "实际到货日期", "到货状态"],
+      "update_frequency": "实时",
+      "critical_indicators": ["延期到货", "质量问题", "数量差异"]
+    },
+    "production_schedule": {
+      "file": "调度表/BD300-生产排程表.xlsx",
+      "monitoring_fields": ["工序", "计划开始时间", "计划完成时间", "实际进度", "完成率"],
+      "update_frequency": "每班次",
+      "critical_indicators": ["进度偏差", "瓶颈工序", "资源冲突"]
+    },
+    "assembly_schedule": {
+      "file": "调度表/BD300-装配排程表.xlsx",
+      "monitoring_fields": ["装配工位", "计划时间", "实际时间", "装配状态", "质量状态"],
+      "update_frequency": "每班次",
+      "critical_indicators": ["装配延期", "质量异常", "人员配置"]
+    },
+    "team_assignment": {
+      "file": "管理表/BD300-PMC团队分工表.xlsx",
+      "monitoring_fields": ["责任人", "负责模块", "联系方式", "工作状态"],
+      "update_frequency": "每周",
+      "critical_indicators": ["人员变动", "工作负荷", "协调效率"]
+    }
+  },
+  "monitoring_rules": {
+    "material_control": {
+      "rule_name": "物料控制规则",
+      "conditions": [
+        "外购件延期超过3天触发黄色预警",
+        "外购件延期超过7天触发红色预警",
+        "关键物料库存低于安全库存触发预警"
+      ],
+      "actions": [
+        "自动发送预警邮件给采购负责人",
+        "更新风险状态到项目看板",
+        "启动应急采购流程"
+      ]
+    },
+    "production_control": {
+      "rule_name": "生产进度控制规则",
+      "conditions": [
+        "生产进度偏差超过10%触发预警",
+        "关键工序延期超过1天触发预警",
+        "设备故障影响生产触发预警"
+      ],
+      "actions": [
+        "通知生产计划员调整排程",
+        "评估对后续工序的影响",
+        "制定追赶计划"
+      ]
+    },
+    "quality_control": {
+      "rule_name": "质量控制规则",
+      "conditions": [
+        "来料检验不合格率超过5%触发预警",
+        "生产过程质量问题触发预警",
+        "装配质量异常触发预警"
+      ],
+      "actions": [
+        "暂停相关生产活动",
+        "启动质量问题分析流程",
+        "通知质量部门介入"
+      ]
+    }
+  },
+  "reporting_mechanism": {
+    "daily_report": {
+      "report_name": "BD300项目日报",
+      "generation_time": "每日18:00",
+      "content_sections": [
+        "物料到货状态汇总",
+        "生产进度完成情况",
+        "质量状态统计",
+        "风险预警信息",
+        "明日重点关注事项"
+      ],
+      "recipients": ["项目经理", "生产经理", "采购经理", "质量经理"]
+    },
+    "weekly_report": {
+      "report_name": "BD300项目周报",
+      "generation_time": "每周五17:00",
+      "content_sections": [
+        "本周目标达成情况",
+        "关键指标趋势分析",
+        "问题解决情况汇总",
+        "下周计划和重点",
+        "资源需求预测"
+      ],
+      "recipients": ["高级管理层", "项目团队", "相关部门负责人"]
+    }
+  },
+  "escalation_matrix": {
+    "level_1": {
+      "trigger_conditions": ["一般性延期", "轻微质量问题", "常规资源调整"],
+      "response_time": "4小时内",
+      "responsible_person": "PMC协调员",
+      "actions": ["内部协调解决", "更新状态", "记录问题"]
+    },
+    "level_2": {
+      "trigger_conditions": ["重要节点延期", "供应商问题", "生产异常"],
+      "response_time": "2小时内",
+      "responsible_person": "项目经理",
+      "actions": ["跨部门协调", "制定应对方案", "上报进展"]
+    },
+    "level_3": {
+      "trigger_conditions": ["项目重大风险", "客户投诉", "安全质量事故"],
+      "response_time": "1小时内",
+      "responsible_person": "高级管理层",
+      "actions": ["紧急会议", "启动应急预案", "外部沟通"]
+    }
+  },
+  "performance_indicators": {
+    "delivery_performance": {
+      "indicator_name": "交付绩效",
+      "calculation_method": "按时交付数量/总交付数量*100%",
+      "target_value": "≥95%",
+      "measurement_frequency": "每日"
+    },
+    "quality_performance": {
+      "indicator_name": "质量绩效",
+      "calculation_method": "合格品数量/总产品数量*100%",
+      "target_value": "≥99%",
+      "measurement_frequency": "每日"
+    },
+    "cost_performance": {
+      "indicator_name": "成本绩效",
+      "calculation_method": "实际成本/预算成本*100%",
+      "target_value": "≤100%",
+      "measurement_frequency": "每周"
+    },
+    "efficiency_performance": {
+      "indicator_name": "效率绩效",
+      "calculation_method": "实际产出/计划产出*100%",
+      "target_value": "≥100%",
+      "measurement_frequency": "每日"
+    }
+  }
+}

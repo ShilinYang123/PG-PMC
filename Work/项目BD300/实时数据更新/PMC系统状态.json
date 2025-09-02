@@ -1,0 +1,231 @@
+{
+  "system_status": {
+    "project_id": "BD300",
+    "system_name": "BD300项目PMC控制系统",
+    "status": "运行中",
+    "startup_time": "2025-07-22T18:00:00",
+    "last_update": "2025-07-22T18:00:00",
+    "version": "1.0"
+  },
+  "module_status": {
+    "data_monitoring": {
+      "status": "激活",
+      "last_check": "2025-07-22T18:00:00",
+      "data_sources_count": 7,
+      "active_monitors": 6,
+      "health": "正常"
+    },
+    "alert_system": {
+      "status": "激活",
+      "last_check": "2025-07-22T18:00:00",
+      "active_rules": 12,
+      "pending_alerts": 0,
+      "health": "正常"
+    },
+    "reporting_system": {
+      "status": "激活",
+      "last_report": "2025-07-22T18:00:00",
+      "report_types": ["日报", "周报", "启动报告"],
+      "health": "正常"
+    },
+    "data_sync": {
+      "status": "激活",
+      "last_sync": "2025-07-22T18:00:00",
+      "sync_success_rate": "100%",
+      "health": "正常"
+    },
+    "dashboard": {
+      "status": "配置完成",
+      "last_update": "2025-07-22T18:00:00",
+      "user_access": "已授权",
+      "health": "正常"
+    }
+  },
+  "performance_metrics": {
+    "current_indicators": {
+      "delivery_performance": {
+        "current_value": "待测量",
+        "target_value": "≥95%",
+        "status": "监控中"
+      },
+      "quality_performance": {
+        "current_value": "待测量",
+        "target_value": "≥99%",
+        "status": "监控中"
+      },
+      "cost_performance": {
+        "current_value": "待测量",
+        "target_value": "≤100%",
+        "status": "监控中"
+      },
+      "efficiency_performance": {
+        "current_value": "待测量",
+        "target_value": "≥100%",
+        "status": "监控中"
+      }
+    }
+  },
+  "active_monitoring_points": {
+    "material_control": {
+      "外购件到货监控": "激活",
+      "库存安全库存预警": "激活",
+      "供应商绩效跟踪": "激活"
+    },
+    "production_control": {
+      "生产进度监控": "激活",
+      "工序瓶颈识别": "激活",
+      "生产效率跟踪": "激活"
+    },
+    "quality_control": {
+      "来料检验监控": "激活",
+      "生产过程质量跟踪": "激活",
+      "最终检验监控": "激活"
+    },
+    "assembly_control": {
+      "装配进度跟踪": "激活",
+      "装配质量监控": "激活",
+      "装配资源监控": "激活"
+    }
+  },
+  "team_coordination": {
+    "team_members": {
+      "pmc_coordinator": {
+        "role": "PMC协调员",
+        "status": "在线",
+        "last_activity": "2025-07-22T18:00:00",
+        "responsibilities": ["整体协调", "异常处理", "日常监控"]
+      },
+      "production_planner": {
+        "role": "生产计划员",
+        "status": "在线",
+        "last_activity": "2025-07-22T18:00:00",
+        "responsibilities": ["生产排程", "进度跟踪", "资源调配"]
+      },
+      "purchase_coordinator": {
+        "role": "采购跟催员",
+        "status": "在线",
+        "last_activity": "2025-07-22T18:00:00",
+        "responsibilities": ["物料采购", "供应商管理", "到货跟踪"]
+      },
+      "quality_inspector": {
+        "role": "质量检验员",
+        "status": "在线",
+        "last_activity": "2025-07-22T18:00:00",
+        "responsibilities": ["质量控制", "检验管理", "问题反馈"]
+      }
+    },
+    "communication_channels": {
+      "daily_meeting": {
+        "schedule": "每日8:30",
+        "duration": "15分钟",
+        "status": "已安排"
+      },
+      "weekly_meeting": {
+        "schedule": "每周一9:00",
+        "duration": "60分钟",
+        "status": "已安排"
+      },
+      "emergency_communication": {
+        "channels": ["电话", "微信群", "邮件"],
+        "response_time": "1-4小时",
+        "status": "激活"
+      }
+    }
+  },
+  "data_files_status": {
+    "BD300-BOM表.xlsx": {
+      "location": "生产数据/",
+      "last_modified": "2025-07-22",
+      "status": "已同步",
+      "monitoring": "激活"
+    },
+    "BD300-MRP表.xlsx": {
+      "location": "生产数据/",
+      "last_modified": "2025-07-22",
+      "status": "已同步",
+      "monitoring": "激活"
+    },
+    "BD300-外购件到货跟踪表.xlsx": {
+      "location": "管理表/",
+      "last_modified": "2025-07-22",
+      "status": "已同步",
+      "monitoring": "激活"
+    },
+    "BD300-生产排程表.xlsx": {
+      "location": "调度表/",
+      "last_modified": "2025-07-22",
+      "status": "已同步",
+      "monitoring": "激活"
+    },
+    "BD300-装配排程表.xlsx": {
+      "location": "调度表/",
+      "last_modified": "2025-07-22",
+      "status": "已同步",
+      "monitoring": "激活"
+    },
+    "BD300-PMC团队分工表.xlsx": {
+      "location": "管理表/",
+      "last_modified": "2025-07-22",
+      "status": "已同步",
+      "monitoring": "激活"
+    },
+    "com307作战会议-讨论稿.xlsx": {
+      "location": "项目档案/",
+      "last_modified": "2025-07-22",
+      "status": "已归档",
+      "monitoring": "非激活"
+    }
+  },
+  "next_scheduled_tasks": {
+    "immediate_tasks": [
+      {
+        "task": "生成首次日报",
+        "scheduled_time": "2025-07-22T18:00:00",
+        "responsible": "PMC协调员",
+        "status": "待执行"
+      },
+      {
+        "task": "数据基线建立",
+        "scheduled_time": "2025-07-23T08:00:00",
+        "responsible": "全体团队",
+        "status": "计划中"
+      }
+    ],
+    "daily_tasks": [
+      {
+        "task": "晨会",
+        "scheduled_time": "每日8:30",
+        "responsible": "PMC协调员",
+        "status": "已安排"
+      },
+      {
+        "task": "日报生成",
+        "scheduled_time": "每日18:00",
+        "responsible": "PMC协调员",
+        "status": "已安排"
+      }
+    ],
+    "weekly_tasks": [
+      {
+        "task": "周例会",
+        "scheduled_time": "每周一9:00",
+        "responsible": "项目经理",
+        "status": "已安排"
+      },
+      {
+        "task": "周报生成",
+        "scheduled_time": "每周五17:00",
+        "responsible": "PMC协调员",
+        "status": "已安排"
+      }
+    ]
+  },
+  "system_health": {
+    "overall_status": "健康",
+    "cpu_usage": "正常",
+    "memory_usage": "正常",
+    "disk_space": "充足",
+    "network_connectivity": "正常",
+    "last_health_check": "2025-07-22T18:00:00"
+  }
+}

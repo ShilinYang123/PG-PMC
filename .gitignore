@@ -1,0 +1,83 @@
+# 敏感配置文件
+tools/.github_config.json
+*.token
+*.key
+*.secret
+
+# 日志文件
+logs/
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# 环境变量文件
+.env
+.env.local
+.env.*.local
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 备份文件
+*.bak
+*.backup
+
+# 输出目录
+02-Output/
+bak/
+
+# Node modules (如果有前端项目)
+node_modules/
+
+# Python虚拟环境
+venv/
+env/
+.venv/
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 缓存目录
+cache/
+.cache/
+
+# 测试覆盖率报告
+coverage/
+.coverage
+
+# 构建输出
+build/
+dist/
+*.egg-info/
+
+# 办公文档临时文件
+~$*
+*.tmp
+
+# Excel临时文件
+~$*.xlsx
+~$*.xls
+
+# Word临时文件
+~$*.docx
+~$*.doc
+
+# PowerPoint临时文件
+~$*.pptx
+~$*.ppt

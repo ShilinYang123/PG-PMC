@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "mcp-knowledge-graph": {
+      "command": "node",
+      "args": [
+        "S:\\PG-PMC\\tools\\MCP\\servers\\mcp-knowledge-graph\\dist\\index.js"
+      ],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "TaskManager": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@usrlocalmcp/taskmanager"
+      ]
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@usrlocalmcp/sequential-thinking"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@usrlocalmcp/context7"
+      ]
+    },
+    "Excel": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@usrlocalmcp/excel"
+      ]
+    }
+  }
+}

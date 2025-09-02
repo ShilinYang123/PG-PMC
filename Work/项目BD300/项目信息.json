@@ -1,0 +1,121 @@
+{
+  "project_id": "BD300",
+  "name": "BD300项目",
+  "description": "BD300产品的生产制造项目，包含完整的BOM、MRP、生产排程和装配计划",
+  "type": "制造项目",
+  "status": "执行中",
+  "created_date": "2025-07-22",
+  "updated_date": "2025-07-22",
+  "owner": "PMC部门",
+  "team_members": [
+    "生产部",
+    "采购部",
+    "品质部",
+    "工程部"
+  ],
+  "tags": ["BD300", "生产制造", "PMC控制"],
+  "priority": "高",
+  "deadline": "",
+  "budget": {
+    "total": 0,
+    "used": 0,
+    "currency": "CNY"
+  },
+  "milestones": [
+    {
+      "name": "BOM确认完成",
+      "date": "",
+      "status": "进行中"
+    },
+    {
+      "name": "外购件到货完成",
+      "date": "",
+      "status": "进行中"
+    },
+    {
+      "name": "生产排程确认",
+      "date": "",
+      "status": "进行中"
+    },
+    {
+      "name": "装配计划执行",
+      "date": "",
+      "status": "计划中"
+    }
+  ],
+  "resources": {
+    "equipment": [],
+    "materials": [],
+    "personnel": [
+      "PMC协调员",
+      "生产计划员",
+      "采购跟催员"
+    ]
+  },
+  "quality_requirements": {
+    "standards": [],
+    "tolerances": {},
+    "inspection_points": []
+  },
+  "production_schedule": {
+    "start_date": "",
+    "end_date": "",
+    "phases": [
+      {
+        "name": "物料准备阶段",
+        "description": "外购件采购和到货确认"
+      },
+      {
+        "name": "生产制造阶段",
+        "description": "按生产排程执行制造"
+      },
+      {
+        "name": "装配阶段",
+        "description": "按装配排程完成产品装配"
+      }
+    ]
+  },
+  "risk_assessment": {
+    "identified_risks": [
+      "外购件延期到货风险",
+      "生产排程冲突风险",
+      "装配资源不足风险"
+    ],
+    "mitigation_strategies": [
+      "建立供应商跟催机制",
+      "制定生产排程优化方案",
+      "提前安排装配资源"
+    ]
+  },
+  "data_files": {
+    "bom": "BD300-BOM表.xlsx",
+    "mrp": "BD300-MRP表.xlsx",
+    "purchase_tracking": "BD300-外购件到货跟踪表.xlsx",
+    "production_schedule": "BD300-生产排程表.xlsx",
+    "assembly_schedule": "BD300-装配排程表.xlsx",
+    "meeting_notes": "com307作战会议-讨论稿.xlsx",
+    "team_assignment": "BD300-PMC团队分工表.xlsx"
+  },
+  "pmc_control": {
+    "control_points": [
+      "物料到货状态监控",
+      "生产进度跟踪",
+      "装配计划执行",
+      "质量检查节点"
+    ],
+    "reporting_frequency": "每日",
+    "escalation_triggers": [
+      "外购件延期超过3天",
+      "生产进度偏差超过10%",
+      "质量问题发生"
+    ],
+    "team_structure": {
+      "coordinator": "PMC协调员",
+      "planner": "生产计划员",
+      "purchaser": "采购跟催员",
+      "quality_inspector": "品质检验员"
+    }
+  },
+  "version": "1.0",
+  "template_version": "1.0"
+}

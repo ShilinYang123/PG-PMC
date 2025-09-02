@@ -1,0 +1,163 @@
+{
+  "sync_configuration": {
+    "project_id": "BD300",
+    "system_name": "BD300项目数据同步系统",
+    "version": "1.0",
+    "created_date": "2025-07-22",
+    "last_updated": "2025-07-22"
+  },
+  "data_sources": {
+    "excel_files": {
+      "bom_table": {
+        "file_path": "../生产数据/BD300-BOM表.xlsx",
+        "sheet_name": "BOM清单",
+        "key_columns": ["物料编码", "物料名称", "规格型号", "数量", "单位"],
+        "sync_frequency": "每日08:00",
+        "change_detection": "文件修改时间"
+      },
+      "mrp_table": {
+        "file_path": "../生产数据/BD300-MRP表.xlsx",
+        "sheet_name": "MRP计划",
+        "key_columns": ["物料编码", "需求日期", "需求数量", "库存数量", "采购建议"],
+        "sync_frequency": "每日08:00,14:00",
+        "change_detection": "数据校验和"
+      },
+      "purchase_tracking": {
+        "file_path": "../管理表/BD300-外购件到货跟踪表.xlsx",
+        "sheet_name": "到货跟踪",
+        "key_columns": ["订单号", "物料编码", "供应商", "订单数量", "预计到货日期", "实际到货日期", "到货状态"],
+        "sync_frequency": "实时监控",
+        "change_detection": "行级变更检测"
+      },
+      "production_schedule": {
+        "file_path": "../调度表/BD300-生产排程表.xlsx",
+        "sheet_name": "生产排程",
+        "key_columns": ["工序代码", "工序名称", "计划开始时间", "计划完成时间", "实际开始时间", "实际完成时间", "完成状态"],
+        "sync_frequency": "每2小时",
+        "change_detection": "时间戳比较"
+      },
+      "assembly_schedule": {
+        "file_path": "../调度表/BD300-装配排程表.xlsx",
+        "sheet_name": "装配排程",
+        "key_columns": ["装配工位", "产品编码", "计划装配时间", "实际装配时间", "装配人员", "装配状态", "质量状态"],
+        "sync_frequency": "每2小时",
+        "change_detection": "状态字段监控"
+      },
+      "team_assignment": {
+        "file_path": "../管理表/BD300-PMC团队分工表.xlsx",
+        "sheet_name": "团队分工",
+        "key_columns": ["姓名", "职位", "负责模块", "联系方式", "工作状态"],
+        "sync_frequency": "每日08:00",
+        "change_detection": "人员变更检测"
+      }
+    }
+  },
+  "sync_rules": {
+    "material_sync": {
+      "rule_name": "物料数据同步规则",
+      "source_files": ["bom_table", "mrp_table", "purchase_tracking"],
+      "sync_logic": {
+        "primary_key": "物料编码",
+        "merge_strategy": "最新数据优先",
+        "conflict_resolution": "人工确认"
+      },
+      "validation_rules": [
+        "物料编码格式检查",
+        "数量字段非负检查",
+        "日期格式验证"
+      ]
+    },
+    "schedule_sync": {
+      "rule_name": "排程数据同步规则",
+      "source_files": ["production_schedule", "assembly_schedule"],
+      "sync_logic": {
+        "time_sequence_check": true,
+        "dependency_validation": true,
+        "resource_conflict_detection": true
+      },
+      "validation_rules": [
+        "时间逻辑检查",
+        "资源可用性验证",
+        "前置条件确认"
+      ]
+    }
+  },
+  "automated_processes": {
+    "data_backup": {
+      "backup_frequency": "每日23:00",
+      "backup_location": "../历史记录/数据备份",
+      "retention_period": "30天",
+      "backup_format": "压缩文件"
+    },
+    "data_validation": {
+      "validation_frequency": "每次同步后",
+      "validation_types": [
+        "数据完整性检查",
+        "业务逻辑验证",
+        "关联性检查"
+      ],
+      "error_handling": {
+        "minor_errors": "记录日志继续处理",
+        "major_errors": "停止同步发送警报",
+        "critical_errors": "回滚数据通知管理员"
+      }
+    },
+    "alert_generation": {
+      "alert_triggers": [
+        "数据同步失败",
+        "数据验证错误",
+        "关键数据变更",
+        "系统异常"
+      ],
+      "notification_methods": [
+        "系统内消息",
+        "邮件通知",
+        "短信警报"
+      ],
+      "escalation_rules": {
+        "level_1": "PMC协调员",
+        "level_2": "项目经理",
+        "level_3": "系统管理员"
+      }
+    }
+  },
+  "performance_monitoring": {
+    "sync_performance_metrics": {
+      "sync_success_rate": {
+        "target": "≥99%",
+        "measurement": "成功同步次数/总同步次数"
+      },
+      "sync_latency": {
+        "target": "≤5分钟",
+        "measurement": "数据更新到同步完成的时间差"
+      },
+      "data_accuracy": {
+        "target": "≥99.9%",
+        "measurement": "验证通过的数据条数/总数据条数"
+      }
+    },
+    "system_health_monitoring": {
+      "cpu_usage": "≤80%",
+      "memory_usage": "≤70%",
+      "disk_space": "≥20%可用",
+      "network_connectivity": "稳定连接"
+    }
+  },
+  "maintenance_schedule": {
+    "daily_tasks": [
+      "检查同步日志",
+      "验证关键数据",
+      "清理临时文件"
+    ],
+    "weekly_tasks": [
+      "性能指标分析",
+      "系统健康检查",
+      "备份数据验证"
+    ],
+    "monthly_tasks": [
+      "系统优化调整",
+      "配置文件更新",
+      "历史数据归档"
+    ]
+  }
+}
